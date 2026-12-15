@@ -1,0 +1,69 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { local, projects } from '../../portfolio';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project, related: projects.filter((item) => item.slug !== project.slug) },
+  }));
+}
+
+const { project, related } = Astro.props;
+---
+<SiteLayout title={`${project.title} | Ali Dorri`} description={project.summary}>
+  <article class="shell project-page">
+    <a class="back-link" href={local('#work')}>All work</a>
+    <header class="project-header">
+      <p class="eyebrow">{project.category}</p>
+      <h1>{project.title}</h1>
+      <p>{project.summary}</p>
+    </header>
+
+    <div class:list={['project-cover', project.slug]}>
+      <img src={local(`media/${project.image}`)} alt={project.alt} fetchpriority="high" />
+    </div>
+
+    <div class="project-info">
+      <dl>
+        <div><dt>Role</dt><dd>{project.role}</dd></div>
+        <div><dt>Context</dt><dd>{project.studio}</dd></div>
+        <div><dt>Technology</dt><dd>{project.platform}</dd></div>
+      </dl>
+      <div class="project-copy">
+        <h2>About the project</h2>
+        <p>{project.overview}</p>
+        <h2>My contribution</h2>
+        <ul>
+          {project.contributions.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </div>
+
+    {project.gallery && (
+      <section class="gallery" aria-labelledby="gallery-title">
+        <h2 id="gallery-title">Scenes from the experience</h2>
+        <video controls playsinline preload="none" poster={local('media/persepolis.webp')} aria-label="Silent Persepolis VR preview">
+          <source src={local('media/persepolis-preview.mp4')} type="video/mp4" />
+          <a href={local('media/persepolis-preview.mp4')}>Download the Persepolis VR preview</a>
+        </video>
+        <p class="media-caption">A silent excerpt from the mounted approach to the palace courtyard.</p>
+        <div class="gallery-grid">
+          {project.gallery.map((frame) => (
+            <figure>
+              <img src={local(`media/${frame.image}`)} alt={frame.alt} loading="lazy" />
+              <figcaption>{frame.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <nav class="related" aria-label="More projects">
+      <h2>More work</h2>
+      <div class="actions">
+        {related.map((item) => <a class="button button-outline" href={local(`projects/${item.slug}/`)}>{item.title}</a>)}
+      </div>
+    </nav>
+  </article>
+</SiteLayout>

@@ -1,0 +1,47 @@
+---
+import { contact, local } from '../portfolio';
+import '../styles/site.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#141414" />
+    <link rel="icon" href={local('media/persepolis.webp')} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="wordmark" href={local()}>Ali Dorri<span>.</span></a>
+        <nav aria-label="Main navigation">
+          <a href={local('#work')}>Work</a>
+          <a href={local('#about')}>About</a>
+          <a href={local('Ali-Dorri-CV.pdf')}>CV <span class="nav-type">PDF</span></a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <div>
+          <h2>Get in touch</h2>
+          <a href={`mailto:${contact.email}`}>{contact.email}</a>
+        </div>
+        <a class="button button-outline" href={contact.linkedin}>LinkedIn</a>
+      </div>
+    </footer>
+  </body>
+</html>
