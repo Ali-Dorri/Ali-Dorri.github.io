@@ -1,6 +1,6 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
-import PipelineDiagram from '../components/PipelineDiagram.astro';
+import ProjectPreview from '../components/ProjectPreview.astro';
 import { experience, featured, local, projects } from '../portfolio';
 
 const selected = projects.filter((project) => featured.includes(project.slug));
@@ -34,11 +34,7 @@ const selected = projects.filter((project) => featured.includes(project.slug));
       {selected.map((project) => (
         <article class="project-card">
           <a class="card-link" href={local(`projects/${project.slug}/`)}>
-            <div class:list={['card-media', project.slug]}>
-              {project.cover
-                ? <img src={local(`media/${project.cover.image}`)} alt="" loading="lazy" decoding="async" />
-                : <PipelineDiagram />}
-            </div>
+            <ProjectPreview project={project} />
             <div class="card-body">
               <p class="eyebrow">{project.category}</p>
               <h3>{project.title}</h3>

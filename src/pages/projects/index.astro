@@ -1,33 +1,57 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import ProjectPreview from '../../components/ProjectPreview.astro';
 import { groups, local, projects } from '../../portfolio';
 ---
 <SiteLayout title="Projects | Ali Dorri" description="Browse Ali Dorri’s Unity projects, from XR experiences and mobile games to Editor tooling and independent work.">
-  <section class="shell project-index" aria-labelledby="projects-title">
-    <header class="project-header">
-      <h1 id="projects-title">Projects</h1>
-      <p>Browse my XR experiences, studio games, Unity tools, and independent projects.</p>
+  <section class="project-index" aria-labelledby="projects-title">
+    <header class="shell showcase-header">
+      <div class="project-header">
+        <h1 id="projects-title">Projects</h1>
+      </div>
+      <nav class="archive-nav" aria-label="Project categories">
+        {groups.map((group) => <a class="button button-outline" href={`#${group.id}`}>{group.title}</a>)}
+      </nav>
     </header>
-    <nav class="archive-nav" aria-label="Project categories">
-      {groups.map((group) => <a class="button button-outline" href={`#${group.id}`}>{group.title}</a>)}
-    </nav>
     {groups.map((group) => (
-      <section class="archive-group" id={group.id} aria-labelledby={`heading-${group.id}`}>
-        <h2 id={`heading-${group.id}`}>{group.title}</h2>
-        <ul class="archive-grid">
-          {projects.filter((project) => project.group === group.id).map((project) => (
-            <li>
-              <a class:list={['archive-card', { 'with-picture': !!project.cover }]} href={local(`projects/${project.slug}/`)}>
-                {project.cover && <img src={local(`media/${project.cover.image}`)} alt="" loading="lazy" decoding="async" />}
-                <div>
-                  <h3>{project.title}</h3>
-                  <p>{project.summary}</p>
-                </div>
-              </a>
-            </li>
-          ))}
+      <section class="showcase-group" id={group.id} aria-labelledby={`heading-${group.id}`}>
+        <div class="shell showcase-group-heading">
+          <h2 id={`heading-${group.id}`}>{group.title}</h2>
+        </div>
+        <ul class="showcase-list">
+          {projects.filter((project) => project.group === group.id).map((project) => {
+            const hasPreview = Boolean(project.cover) || project.slug === 'unity-asset-pipeline';
+            return (
+              <li class:list={['showcase-panel', { 'showcase-text': !hasPreview }]}>
+                <a class="shell showcase-inner" href={local(`projects/${project.slug}/`)}>
+                  {hasPreview && <ProjectPreview project={project} />}
+                  <div class="showcase-copy">
+                    <p class="eyebrow">{project.category}</p>
+                    <h3>{project.title}</h3>
+                    <p>{project.summary}</p>
+                    <span class="showcase-action" aria-hidden="true">View project</span>
+                  </div>
+                </a>
+              </li>
+            );
+          })}
         </ul>
       </section>
     ))}
   </section>
 </SiteLayout>
+
+<script>
+  if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        entry.target.classList.add('showcase-observed');
+        entry.target.classList.toggle('showcase-visible', entry.intersectionRatio >= 0.18);
+      }
+    }, { threshold: 0.18 });
+
+    for (const panel of document.querySelectorAll('.showcase-panel')) {
+      observer.observe(panel);
+    }
+  }
+</script>

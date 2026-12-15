@@ -1,0 +1,25 @@
+---
+import PipelineDiagram from './PipelineDiagram.astro';
+import { local, type Project } from '../portfolio';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const { cover } = project;
+const secondView = project.slug === 'pirate-raft' ? project.gallery?.[0] : undefined;
+---
+<div class="project-preview" aria-hidden="true">
+  {cover ? (
+    <>
+      <img class="preview-backdrop" src={local(`media/${cover.image}`)} alt="" loading="lazy" decoding="async" />
+      <div class:list={['preview-art', { 'preview-pair': secondView }]}>
+        <img src={local(`media/${cover.image}`)} alt="" loading="lazy" decoding="async" />
+        {secondView && <img src={local(`media/${secondView.image}`)} alt="" loading="lazy" decoding="async" />}
+      </div>
+    </>
+  ) : (
+    <PipelineDiagram />
+  )}
+</div>
