@@ -1,0 +1,33 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { groups, local, projects } from '../../portfolio';
+---
+<SiteLayout title="Projects | Ali Dorri" description="Browse Ali Dorri’s Unity projects, from XR experiences and mobile games to Editor tooling and independent work.">
+  <section class="shell project-index" aria-labelledby="projects-title">
+    <header class="project-header">
+      <h1 id="projects-title">Projects</h1>
+      <p>Browse my XR experiences, studio games, Unity tools, and independent projects.</p>
+    </header>
+    <nav class="archive-nav" aria-label="Project categories">
+      {groups.map((group) => <a class="button button-outline" href={`#${group.id}`}>{group.title}</a>)}
+    </nav>
+    {groups.map((group) => (
+      <section class="archive-group" id={group.id} aria-labelledby={`heading-${group.id}`}>
+        <h2 id={`heading-${group.id}`}>{group.title}</h2>
+        <ul class="archive-grid">
+          {projects.filter((project) => project.group === group.id).map((project) => (
+            <li>
+              <a class:list={['archive-card', { 'with-picture': !!project.cover }]} href={local(`projects/${project.slug}/`)}>
+                {project.cover && <img src={local(`media/${project.cover.image}`)} alt="" loading="lazy" decoding="async" />}
+                <div>
+                  <h3>{project.title}</h3>
+                  <p>{project.summary}</p>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </section>
+</SiteLayout>

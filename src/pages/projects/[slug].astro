@@ -1,69 +1,84 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import { local, projects } from '../../portfolio';
+import PipelineDiagram from '../../components/PipelineDiagram.astro';
+import { groups, local, projects } from '../../portfolio';
 
 export function getStaticPaths() {
-  return projects.map((project) => ({
-    params: { slug: project.slug },
-    props: { project, related: projects.filter((item) => item.slug !== project.slug) },
-  }));
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
 }
 
-const { project, related } = Astro.props;
+const { project } = Astro.props;
+const group = groups.find((item) => item.id === project.group);
+const hasDetails = project.overview || project.contributions?.length;
 ---
 <SiteLayout title={`${project.title} | Ali Dorri`} description={project.summary}>
   <article class="shell project-page">
-    <a class="back-link" href={local('#work')}>All work</a>
+    <a class="back-link" href={local(`projects/#${project.group}`)}>{group?.title}</a>
     <header class="project-header">
       <p class="eyebrow">{project.category}</p>
       <h1>{project.title}</h1>
       <p>{project.summary}</p>
+      {project.links?.length && (
+        <div class="actions">
+          {project.links.map((link) => <a class="button button-outline" href={link.url}>{link.label}</a>)}
+        </div>
+      )}
     </header>
 
-    <div class:list={['project-cover', project.slug]}>
-      <img src={local(`media/${project.image}`)} alt={project.alt} fetchpriority="high" />
-    </div>
-
-    <div class="project-info">
-      <dl>
-        <div><dt>Role</dt><dd>{project.role}</dd></div>
-        <div><dt>Context</dt><dd>{project.studio}</dd></div>
-        <div><dt>Technology</dt><dd>{project.platform}</dd></div>
-      </dl>
-      <div class="project-copy">
-        <h2>About the project</h2>
-        <p>{project.overview}</p>
-        <h2>My contribution</h2>
-        <ul>
-          {project.contributions.map((item) => <li>{item}</li>)}
-        </ul>
+    {project.cover && (
+      <div class:list={['project-cover', project.slug]}>
+        <img src={local(`media/${project.cover.image}`)} alt={project.cover.alt} fetchpriority="high" />
       </div>
+    )}
+    {project.slug === 'unity-asset-pipeline' && <PipelineDiagram />}
+
+    <div class:list={['project-info', { 'metadata-only': !hasDetails }]}>
+      <dl>
+        {project.role && <div><dt>Role</dt><dd>{project.role}</dd></div>}
+        <div><dt>Context</dt><dd>{project.studio}</dd></div>
+        {project.period && <div><dt>Timeline</dt><dd>{project.period}</dd></div>}
+        {project.platform && <div><dt>Technology</dt><dd>{project.platform}</dd></div>}
+      </dl>
+      {hasDetails && (
+        <div class="project-copy">
+          {project.overview && <><h2>About the project</h2><p>{project.overview}</p></>}
+          {project.contributions?.length && (
+            <><h2>My contribution</h2><ul>{project.contributions.map((item) => <li>{item}</li>)}</ul></>
+          )}
+        </div>
+      )}
     </div>
 
-    {project.gallery && (
+    {project.videos?.length && (
+      <section class="gallery video-section" aria-labelledby="videos-title">
+        <h2 id="videos-title">Videos</h2>
+        {project.videos.map((video) => (
+          <figure class="video-item">
+            {'file' in video ? (
+              <video controls playsinline preload="none" poster={video.poster && local(`media/${video.poster}`)} aria-label={video.title}>
+                <source src={local(`media/${video.file}`)} type="video/mp4" />
+                {video.captions && <track kind="captions" src={local(`media/${video.captions}`)} srclang="en" label="English" />}
+                <a href={local(`media/${video.file}`)}>Download {video.title}</a>
+              </video>
+            ) : <a class="button button-outline" href={video.url}>{video.title}</a>}
+            {video.caption && <figcaption class="media-caption">{video.caption}</figcaption>}
+          </figure>
+        ))}
+      </section>
+    )}
+
+    {project.gallery?.length && (
       <section class="gallery" aria-labelledby="gallery-title">
-        <h2 id="gallery-title">Scenes from the experience</h2>
-        <video controls playsinline preload="none" poster={local('media/persepolis.webp')} aria-label="Silent Persepolis VR preview">
-          <source src={local('media/persepolis-preview.mp4')} type="video/mp4" />
-          <a href={local('media/persepolis-preview.mp4')}>Download the Persepolis VR preview</a>
-        </video>
-        <p class="media-caption">A silent excerpt from the mounted approach to the palace courtyard.</p>
+        <h2 id="gallery-title">{project.group === 'xr' ? 'Frames from the experience' : 'Screenshots'}</h2>
         <div class="gallery-grid">
           {project.gallery.map((frame) => (
             <figure>
-              <img src={local(`media/${frame.image}`)} alt={frame.alt} loading="lazy" />
-              <figcaption>{frame.caption}</figcaption>
+              <a class="gallery-frame" href={local(`media/${frame.image}`)}><img src={local(`media/${frame.image}`)} alt={frame.alt} loading="lazy" /></a>
+              {frame.caption && <figcaption>{frame.caption}</figcaption>}
             </figure>
           ))}
         </div>
       </section>
     )}
-
-    <nav class="related" aria-label="More projects">
-      <h2>More work</h2>
-      <div class="actions">
-        {related.map((item) => <a class="button button-outline" href={local(`projects/${item.slug}/`)}>{item.title}</a>)}
-      </div>
-    </nav>
   </article>
 </SiteLayout>

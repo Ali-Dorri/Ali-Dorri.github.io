@@ -25,8 +25,8 @@ const { title, description } = Astro.props;
       <div class="shell header-inner">
         <a class="wordmark" href={local()}>Ali Dorri<span>.</span></a>
         <nav aria-label="Main navigation">
-          <a href={local('#work')}>Work</a>
-          <a href={local('#about')}>About</a>
+          <a href={local('projects/')}>Projects</a>
+          <a href={local('#experience')}>Experience</a>
           <a href={local('Ali-Dorri-CV.pdf')}>CV <span class="nav-type">PDF</span></a>
         </nav>
       </div>
@@ -40,7 +40,10 @@ const { title, description } = Astro.props;
           <h2>Get in touch</h2>
           <a href={`mailto:${contact.email}`}>{contact.email}</a>
         </div>
-        <a class="button button-outline" href={contact.linkedin}>LinkedIn</a>
+        <div class="footer-links">
+          <a class="button button-outline" href={contact.linkedin}>LinkedIn</a>
+          <a class="button button-outline" href={contact.github}>GitHub</a>
+        </div>
       </div>
     </footer>
   </body>
