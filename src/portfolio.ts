@@ -110,16 +110,29 @@ export const projects: Project[] = [
     category: '2D gameplay and progression', role: 'Gameplay and systems development',
     period: 'Aug 2020 – May 2022',
     cover: capture('red-egg', 1, 'Red Egg Android store artwork'),
-    gallery: [capture('red-egg', 2, 'Red Egg Android store screenshot')],
+    overview: 'The rolling-platformer sequel to The Egg Story features levels synchronized with its soundtrack, an arcade mode, and collectible character skins.',
+    gallery: [
+      capture('red-egg', 2, 'Red Egg Android store screenshot'),
+      capture('red-egg', 3, 'Before and after views of a room in Red Egg'),
+      capture('red-egg', 4, 'Three collectible character skins in Red Egg'),
+      capture('red-egg', 5, 'Red Egg rolling through a curved section of a level'),
+    ],
     contributions: ['Developed enemies, levels, progression, and game modes.'],
-    links: [play('redballegg'), studioReport],
+    links: [{ ...play('redballegg'), label: 'Google Play and trailer' }, studioReport],
     videos: [{ title: 'Gameplay walkthrough by JonathanXDC', url: 'https://www.youtube.com/watch?v=2I_FNG7qpnI' }],
   }),
   game('non-stop-heroes-spider-legacy', 'Non-Stop Heroes Spider Legacy', 'A hyper-casual action game built around automatic movement and combat.', {
     category: 'Gameplay architecture', role: 'Project architecture and gameplay programming',
     period: 'Dec 2021 – Jan 2022',
+    cover: { image: 'non-stop-heroes-cover.webp', alt: 'Non-Stop Heroes Spider Legacy character artwork' },
+    gallery: [
+      capture('non-stop-heroes-spider-legacy', 1, 'The hero facing several enemies in a combat encounter'),
+      capture('non-stop-heroes-spider-legacy', 2, 'The player upgrade menu during a run'),
+      capture('non-stop-heroes-spider-legacy', 3, 'The start of a level in the automatic runner'),
+      capture('non-stop-heroes-spider-legacy', 4, 'An attack effect during a fight'),
+    ],
     contributions: ['Designed the project architecture and implemented automated movement, combat, and character progression.'],
-    links: [studioReport],
+    links: [studioReport, { label: 'Archived Android listing', url: 'https://nonstop-spider-hero.bd.aptoide.com/app' }],
   }),
   game('mr-bean-solitaire-adventure', 'Mr. Bean Solitaire Adventure', 'A published mobile TriPeaks solitaire game.', {
     category: 'Card gameplay and UI', role: 'Gameplay and UI programming',
@@ -127,10 +140,24 @@ export const projects: Project[] = [
     contributions: ['Implemented card gameplay, UI, and animations.'],
     links: [{ label: 'DIW Game Studio project page', url: 'https://diwgames.com/game/bean-solitaire/' }],
   }),
-  game('bamboo', 'Bamboo: Guardians of the Bamboo Forest', 'A forest-themed game collaboration shared on LinkedIn.', { studio: 'Game collaboration' }),
+  game('bamboo', 'Bamboo: Guardians of the Bamboo Forest', 'A learning game that helps students practice resilience through short, interactive challenges.', {
+    studio: 'Collaboration with Engareh Physics Toos', category: 'Educational game', role: 'Unity gameplay and progression systems',
+    period: 'Presented Sep 2026',
+    overview: 'The game is part of the Bamboo Mindset learning kit. Mohammad Hadi Tabatabaei presented the project at the 7th International STEM Education Conference in Istanbul.',
+    contributions: [
+      'Built a modular Unity system that lets students choose minigames from a progression map and see the world change as they complete them.',
+      'Designed the challenge structure to support new minigames as the project grows. One example, Choice of Kindness, asks students to decide how to respond in a difficult social situation.',
+    ],
+    links: [{ label: 'STEM PD conference program', url: 'https://www.stempd.net/wp-content/uploads/2025/06/STEM_PD_2026_programme.pdf#page=7' }],
+  }),
   game('pin-them-all', 'Pin Them All', 'A mobile action game where players pin back waves of zombies with plungers.', {
     period: 'Sep 2021 – Jan 2022',
     cover: capture('pin-them-all', 1, 'Pin Them All Android store artwork'),
+    gallery: [
+      capture('pin-them-all', 2, 'A zombie approaching the player in a Pin Them All level'),
+      capture('pin-them-all', 3, 'A Pin Them All encounter inside a furnished room'),
+      capture('pin-them-all', 4, 'Pin Them All gameplay in a purple-lit level'),
+    ],
     links: [play('pinthemall'), studioReport],
   }),
   game('squid-game-challenge', 'Squid Game Challenge', 'A short mobile prototype built around challenge rounds.'),
@@ -195,7 +222,7 @@ export const experience = [
   },
   {
     studio: 'DIW Game Studio', period: 'Jul 2019 – Mar 2024',
-    summary: 'I progressed from intern to lead while shipping casual and hyper-casual mobile games. I designed gameplay systems, scoped and assigned work, reviewed code, and mentored developers while staying hands-on with Unity and C#.',
+    summary: 'I progressed from intern to lead at Unbound Game Studio, now DIW Game Studio, while shipping casual and hyper-casual mobile games. I designed gameplay systems, scoped and assigned work, reviewed code, and mentored developers while staying hands-on with Unity and C#.',
     roles: [
       { title: 'Lead Developer', period: 'May 2022 – Mar 2024' },
       { title: 'Senior Developer', period: 'Sep 2021 – May 2022' },
@@ -203,7 +230,10 @@ export const experience = [
       { title: 'Junior Developer', period: 'Aug 2019 – May 2021' },
       { title: 'Developer Intern', period: 'Jul 2019 – Aug 2019' },
     ],
-    links: [{ label: 'Browse studio games', path: 'projects/#games' }],
+    links: [
+      { label: 'Browse studio games', path: 'projects/#games' },
+      { label: 'DIW Game Studio', url: 'https://diwgames.com/' },
+    ],
   },
   {
     studio: 'FUM Scientific Society of Video Games', period: 'Dec 2017 – May 2022',

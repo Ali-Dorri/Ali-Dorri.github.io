@@ -78,7 +78,7 @@ const selected = projects.filter((project) => featured.includes(project.slug));
           </ul>
           {entry.links && (
             <div class="experience-links">
-              {entry.links.map((link) => <a href={local(link.path)}>{link.label}</a>)}
+              {entry.links.map((link) => <a href={link.url ?? local(link.path)}>{link.label}</a>)}
             </div>
           )}
         </div>
