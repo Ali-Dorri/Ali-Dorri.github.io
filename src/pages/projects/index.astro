@@ -2,6 +2,8 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import ProjectPreview from '../../components/ProjectPreview.astro';
 import { groups, local, projects } from '../../portfolio';
+
+const categoryLabels = { xr: 'XR', games: 'Studio games', tools: 'Unity tools', personal: 'Independent' };
 ---
 <SiteLayout title="Projects | Ali Dorri" description="Browse Ali Dorri’s Unity projects, from XR experiences and mobile games to Editor tooling and independent work.">
   <section class="project-index" aria-labelledby="projects-title">
@@ -9,10 +11,12 @@ import { groups, local, projects } from '../../portfolio';
       <div class="project-header">
         <h1 id="projects-title">Projects</h1>
       </div>
-      <nav class="archive-nav" aria-label="Project categories">
-        {groups.map((group) => <a class="button button-outline" href={`#${group.id}`}>{group.title}</a>)}
-      </nav>
     </header>
+    <div class="showcase-nav">
+      <nav class="shell archive-nav" aria-label="Project categories">
+        {groups.map((group) => <a class="button button-outline" href={`#${group.id}`}>{categoryLabels[group.id]}</a>)}
+      </nav>
+    </div>
     {groups.map((group) => (
       <section class="showcase-group" id={group.id} aria-labelledby={`heading-${group.id}`}>
         <div class="shell showcase-group-heading">

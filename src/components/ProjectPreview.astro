@@ -8,15 +8,13 @@ interface Props {
 
 const { project } = Astro.props;
 const { cover } = project;
-const secondView = project.slug === 'pirate-raft' ? project.gallery?.[0] : undefined;
 ---
 <div class="project-preview" aria-hidden="true">
   {cover ? (
     <>
       <img class="preview-backdrop" src={local(`media/${cover.image}`)} alt="" loading="lazy" decoding="async" />
-      <div class:list={['preview-art', { 'preview-pair': secondView }]}>
+      <div class="preview-art">
         <img src={local(`media/${cover.image}`)} alt="" loading="lazy" decoding="async" />
-        {secondView && <img src={local(`media/${secondView.image}`)} alt="" loading="lazy" decoding="async" />}
       </div>
     </>
   ) : (

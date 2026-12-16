@@ -12,7 +12,7 @@ export const local = (path = '') => {
 export type Picture = { image: string; alt: string; caption?: string };
 export type Link = { label: string; url: string };
 export type Video = { title: string; caption?: string } & (
-  { file: string; poster?: string; captions?: string } | { url: string }
+  { file: string; poster?: string; captions?: string; orientation?: 'portrait' } | { url: string }
 );
 export type Group = 'xr' | 'games' | 'tools' | 'personal';
 export type Project = {
@@ -81,8 +81,14 @@ export const projects: Project[] = [
   game('pirate-raft', 'Pirate Raft', 'Scavenge for resources, rescue crew, and upgrade a ship as you explore new islands.', {
     category: 'Gameplay systems', role: 'Technical development and gameplay programming', platform: 'Unity · C# · Android',
     period: 'Oct 2021 – Sep 2022',
-    cover: capture('pirate-raft', 1, 'Pirate Raft Android promotional screenshot'),
-    gallery: [capture('pirate-raft', 2, 'A second Pirate Raft Android promotional screenshot')],
+    cover: { image: 'pirate-raft-feature.webp', alt: 'Pirate Raft title art with a stylized pirate holding a cutlass' },
+    gallery: [
+      { image: 'pirate-raft-gallery-1.webp', alt: 'Pirate Raft gameplay aboard a small ship' },
+      { image: 'pirate-raft-gallery-2.webp', alt: 'An upgraded ship and crew in Pirate Raft' },
+      { image: 'pirate-raft-gallery-3.webp', alt: 'A battle against another ship' },
+      { image: 'pirate-raft-gallery-4.webp', alt: 'An island with buildings and crew' },
+    ],
+    videos: [{ title: 'Pirate Raft gameplay', file: 'pirate-raft-gameplay.mp4', poster: 'pirate-raft-video-poster.webp', orientation: 'portrait', caption: 'A silent excerpt from the original Android gameplay capture.' }],
     contributions: [
       'Led technical development and contributed to the Unity project architecture.',
       'Built resource collection, ship progression, and upgrades.',

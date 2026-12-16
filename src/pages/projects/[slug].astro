@@ -1,13 +1,13 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import PipelineDiagram from '../../components/PipelineDiagram.astro';
-import { groups, local, projects } from '../../portfolio';
+import { groups, local, projects, type Project } from '../../portfolio';
 
 export function getStaticPaths() {
   return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
 }
 
-const { project } = Astro.props;
+const { project } = Astro.props as { project: Project };
 const group = groups.find((item) => item.id === project.group);
 const hasDetails = project.overview || project.contributions?.length;
 ---
@@ -18,12 +18,20 @@ const hasDetails = project.overview || project.contributions?.length;
       <p class="eyebrow">{project.category}</p>
       <h1>{project.title}</h1>
       <p>{project.summary}</p>
-      {project.links?.length && (
+      {(project.videos?.length || project.links?.length) && (
         <div class="actions">
-          {project.links.map((link) => <a class="button button-outline" href={link.url}>{link.label}</a>)}
+          {project.videos?.length && <a class="button button-primary" href="#videos-title">Watch video</a>}
+          {project.links?.map((link) => <a class="button button-outline" href={link.url}>{link.label}</a>)}
         </div>
       )}
     </header>
+
+    <dl class="project-facts">
+      {project.role && <div><dt>Role</dt><dd>{project.role}</dd></div>}
+      <div><dt>Context</dt><dd>{project.studio}</dd></div>
+      {project.period && <div><dt>Timeline</dt><dd>{project.period}</dd></div>}
+      {project.platform && <div><dt>Technology</dt><dd>{project.platform}</dd></div>}
+    </dl>
 
     {project.cover && (
       <div class:list={['project-cover', project.slug]}>
@@ -32,28 +40,20 @@ const hasDetails = project.overview || project.contributions?.length;
     )}
     {project.slug === 'unity-asset-pipeline' && <PipelineDiagram />}
 
-    <div class:list={['project-info', { 'metadata-only': !hasDetails }]}>
-      <dl>
-        {project.role && <div><dt>Role</dt><dd>{project.role}</dd></div>}
-        <div><dt>Context</dt><dd>{project.studio}</dd></div>
-        {project.period && <div><dt>Timeline</dt><dd>{project.period}</dd></div>}
-        {project.platform && <div><dt>Technology</dt><dd>{project.platform}</dd></div>}
-      </dl>
-      {hasDetails && (
-        <div class="project-copy">
-          {project.overview && <><h2>About the project</h2><p>{project.overview}</p></>}
-          {project.contributions?.length && (
-            <><h2>My contribution</h2><ul>{project.contributions.map((item) => <li>{item}</li>)}</ul></>
-          )}
-        </div>
-      )}
-    </div>
+    {hasDetails && (
+      <div class="project-copy">
+        {project.contributions?.length && (
+          <section><h2>My contribution</h2><ul>{project.contributions.map((item) => <li>{item}</li>)}</ul></section>
+        )}
+        {project.overview && <section><h2>About the project</h2><p>{project.overview}</p></section>}
+      </div>
+    )}
 
     {project.videos?.length && (
       <section class="gallery video-section" aria-labelledby="videos-title">
         <h2 id="videos-title">Videos</h2>
         {project.videos.map((video) => (
-          <figure class="video-item">
+          <figure class:list={['video-item', { 'video-portrait': 'file' in video && video.orientation === 'portrait' }]}>
             {'file' in video ? (
               <video controls playsinline preload="none" poster={video.poster && local(`media/${video.poster}`)} aria-label={video.title}>
                 <source src={local(`media/${video.file}`)} type="video/mp4" />

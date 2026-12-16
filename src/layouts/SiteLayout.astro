@@ -1,5 +1,7 @@
 ---
 import { contact, local } from '../portfolio';
+import '@fontsource-variable/dm-sans';
+import '@fontsource-variable/space-grotesk';
 import '../styles/site.css';
 
 interface Props {
@@ -15,7 +17,7 @@ const { title, description } = Astro.props;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#141414" />
+    <meta name="theme-color" content="#101416" />
     <link rel="icon" href={local('media/persepolis.webp')} />
     <title>{title}</title>
   </head>
@@ -23,7 +25,7 @@ const { title, description } = Astro.props;
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="shell header-inner">
-        <a class="wordmark" href={local()}>Ali Dorri<span>.</span></a>
+        <a class="wordmark" href={local()}><span class="brand-mark" aria-hidden="true">AD</span> Ali Dorri</a>
         <nav aria-label="Main navigation">
           <a href={local('projects/')}>Projects</a>
           <a href={local('#experience')}>Experience</a>
