@@ -10,6 +10,7 @@ const selected = projects.filter((project) => featured.includes(project.slug));
   description="Portfolio of Ali Dorri, a Senior Unity Developer working in gameplay systems, Unity Editor tools, and immersive VR."
 >
   <section class="hero" aria-labelledby="hero-title">
+    <img class="hero-image" src={local('media/persepolis.webp')} alt="" fetchpriority="high" />
     <div class="shell hero-inner">
       <div class="hero-copy">
         <p class="eyebrow">Senior Unity Developer</p>
@@ -21,19 +22,13 @@ const selected = projects.filter((project) => featured.includes(project.slug));
         </div>
         <p class="hero-meta">7+ years in game studios <span aria-hidden="true">/</span> Based in Türkiye</p>
       </div>
-      <figure class="hero-showcase">
-        <div class="hero-stage">
-          <img class="hero-image" src={local('media/persepolis.webp')} alt="First-person view entering a reconstruction of Persepolis on horseback" fetchpriority="high" />
-          <a class="watch-link" id="watch-persepolis" href={local('projects/persepolis/#videos-title')}>
-            <span class="play-icon" aria-hidden="true"></span>
-            Watch preview
-          </a>
-        </div>
-        <figcaption class="hero-caption">
-          <a href={local('projects/persepolis/')}>Persepolis VR</a>
-          <span>Meta Quest 3 / GITEX Global 2025</span>
-        </figcaption>
-      </figure>
+      <div class="hero-caption">
+        <p><a href={local('projects/persepolis/')}>Persepolis VR</a><span>GITEX Global 2025</span></p>
+        <a class="watch-link" id="watch-persepolis" href={local('projects/persepolis/#videos-title')}>
+          <span class="play-icon" aria-hidden="true"></span>
+          Watch preview
+        </a>
+      </div>
     </div>
   </section>
 
@@ -42,7 +37,7 @@ const selected = projects.filter((project) => featured.includes(project.slug));
       <h2 id="reel-title">Persepolis VR</h2>
       <form method="dialog"><button class="button button-outline" autofocus>Close</button></form>
     </div>
-    <video controls playsinline preload="none" aria-label="Silent Persepolis VR gameplay preview">
+    <video controls playsinline preload="none" poster={local('media/persepolis.webp')} aria-label="Silent Persepolis VR gameplay preview">
       <source src={local('media/persepolis-preview.mp4')} type="video/mp4" />
     </video>
     <a class="reel-case-study" href={local('projects/persepolis/')}>Read the case study</a>

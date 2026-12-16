@@ -11,12 +11,7 @@ const { cover } = project;
 ---
 <div class="project-preview" aria-hidden="true">
   {cover ? (
-    <>
-      <img class="preview-backdrop" src={local(`media/${cover.image}`)} alt="" loading="lazy" decoding="async" />
-      <div class="preview-art">
-        <img src={local(`media/${cover.image}`)} alt="" loading="lazy" decoding="async" />
-      </div>
-    </>
+    <img src={local(`media/${cover.image}`)} alt="" loading="lazy" decoding="async" />
   ) : (
     <PipelineDiagram />
   )}
