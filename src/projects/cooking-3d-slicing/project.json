@@ -1,0 +1,27 @@
+{
+  "slug": "cooking-3d-slicing",
+  "title": "Cooking 3D: Slicing",
+  "summary": "A cooking game built around slicing and preparing ingredients.",
+  "group": "games",
+  "category": "Mobile game",
+  "studio": "DIW Game Studio",
+  "platform": "Unity · C#",
+  "cover": {
+    "image": "cooking-3d-slicing-capture-1.webp",
+    "alt": "Cooking 3D: Slicing mobile store screenshot"
+  },
+  "gallery": [
+    {
+      "image": "cooking-3d-slicing-capture-2.webp",
+      "alt": "A second screenshot from Cooking 3D: Slicing"
+    }
+  ],
+  "links": [
+    {
+      "label": "Archived app listing",
+      "url": "https://apprecs.com/android/com.UnboundGameStudio.sliceanddice/cooking-3d-slicing"
+    }
+  ],
+  "order": 210,
+  "featured": false
+}

@@ -1,0 +1,11 @@
+{
+  "slug": "pipes-and-dragons",
+  "title": "Pipes & Dragons",
+  "summary": "A puzzle game where players connect pipes to help a firefighter battle a dragon.",
+  "group": "games",
+  "category": "Mobile game",
+  "studio": "DIW Game Studio",
+  "platform": "Unity · C#",
+  "order": 230,
+  "featured": false
+}

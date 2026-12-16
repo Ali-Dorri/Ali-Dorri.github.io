@@ -7,9 +7,10 @@ import '../styles/site.css';
 interface Props {
   title: string;
   description: string;
+  projectStyle?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, projectStyle } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -22,6 +23,7 @@ const { title, description } = Astro.props;
     <title>{title}</title>
   </head>
   <body>
+    {projectStyle && <link rel="stylesheet" href={local('project-style.css')} />}
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="shell header-inner">

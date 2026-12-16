@@ -1,0 +1,17 @@
+{
+  "slug": "chicken-invaders-simple",
+  "title": "Chicken Invaders Simple",
+  "summary": "An early arcade shooter prototype with an optional Kinect control mode.",
+  "group": "personal",
+  "category": "Independent project",
+  "studio": "Personal work",
+  "platform": "Unity · C# · Kinect",
+  "links": [
+    {
+      "label": "Source on GitHub",
+      "url": "https://github.com/Ali-Dorri/Chicken-Invaders-Simple"
+    }
+  ],
+  "order": 290,
+  "featured": false
+}

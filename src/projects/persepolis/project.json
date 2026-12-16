@@ -1,0 +1,49 @@
+{
+  "slug": "persepolis",
+  "title": "Persepolis VR",
+  "group": "xr",
+  "category": "Immersive VR",
+  "role": "Senior Unity XR Developer",
+  "studio": "Hamrahe Aval (MCI) / MCINEXT",
+  "platform": "Unity · Meta Quest 3 · PC VR",
+  "period": "Showcased Oct 2025",
+  "cover": {
+    "image": "persepolis.webp",
+    "alt": "A mounted view into the palace courtyard of Persepolis, flanked by rows of shield bearers"
+  },
+  "summary": "A cinematic reconstruction of Achaemenid-era Persepolis, showcased at GITEX Global 2025 in Dubai.",
+  "overview": "This guided VR cinematic follows a mounted journey from the Gate of All Nations to the Apadana. Visitors see arriving caravans and can ask an AI-powered vizier questions about the site’s history.",
+  "contributions": [
+    "Co-developed the experience as part of MCI’s XR team.",
+    "Helped test and fine-tune the experience during the exhibition.",
+    "Presented live demos to visitors at MCI’s GITEX Global 2025 booth in Dubai."
+  ],
+  "videos": [
+    {
+      "title": "Persepolis VR preview",
+      "file": "persepolis-preview.mp4",
+      "poster": "persepolis.webp",
+      "caption": "A silent excerpt from the mounted approach to the palace courtyard."
+    }
+  ],
+  "gallery": [
+    {
+      "image": "persepolis-gate.webp",
+      "alt": "A red-lit doorway between two carved figures",
+      "caption": "An interior approach on horseback"
+    },
+    {
+      "image": "persepolis-court.webp",
+      "alt": "A reconstruction of the palace complex with visitors gathered in the courtyard",
+      "caption": "A view from the palace grounds"
+    }
+  ],
+  "links": [
+    {
+      "label": "GITEX coverage",
+      "url": "https://wanaen.com/presence-of-iranian-tech-companies-at-alireza-mahmoudi-consul-general-of-the-islamic-republic-of-iran-in-dubai-and-the-northern-emirates-visited-gitex-global-2025-the-worlds-largest-techno/"
+    }
+  ],
+  "order": 10,
+  "featured": true
+}

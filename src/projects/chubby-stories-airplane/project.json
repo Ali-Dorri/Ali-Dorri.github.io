@@ -1,0 +1,11 @@
+{
+  "slug": "chubby-stories-airplane",
+  "title": "Chubby Stories: Airplane",
+  "summary": "A minigame about balancing passengers aboard an aircraft.",
+  "group": "games",
+  "category": "Mobile game",
+  "studio": "DIW Game Studio",
+  "platform": "Unity · C#",
+  "order": 180,
+  "featured": false
+}

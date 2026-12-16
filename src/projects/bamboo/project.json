@@ -1,0 +1,24 @@
+{
+  "slug": "bamboo",
+  "title": "Bamboo: Guardians of the Bamboo Forest",
+  "summary": "A learning game that helps students practice resilience through short, interactive challenges.",
+  "group": "games",
+  "category": "Educational game",
+  "studio": "Collaboration with Engareh Physics Toos",
+  "platform": "Unity · C#",
+  "role": "Unity gameplay and progression systems",
+  "period": "Presented Sep 2026",
+  "overview": "The game is part of the Bamboo Mindset learning kit. Mohammad Hadi Tabatabaei presented the project at the 7th International STEM Education Conference in Istanbul.",
+  "contributions": [
+    "Built a modular Unity system that lets students choose minigames from a progression map and see the world change as they complete them.",
+    "Designed the challenge structure to support new minigames as the project grows. One example, Choice of Kindness, asks students to decide how to respond in a difficult social situation."
+  ],
+  "links": [
+    {
+      "label": "STEM PD conference program",
+      "url": "https://www.stempd.net/wp-content/uploads/2025/06/STEM_PD_2026_programme.pdf#page=7"
+    }
+  ],
+  "order": 80,
+  "featured": false
+}

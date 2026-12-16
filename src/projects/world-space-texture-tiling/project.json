@@ -1,0 +1,14 @@
+{
+  "slug": "world-space-texture-tiling",
+  "title": "World-Space Texture Tiling",
+  "group": "tools",
+  "category": "Shader development",
+  "studio": "Unity shader demo",
+  "platform": "Unity",
+  "summary": "A Unity shader that keeps texture tile size consistent across differently sized objects.",
+  "contributions": [
+    "Wrote and demonstrated a shader that uses world-space texture tiling."
+  ],
+  "order": 270,
+  "featured": false
+}

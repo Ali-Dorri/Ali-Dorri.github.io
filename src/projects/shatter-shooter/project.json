@@ -1,0 +1,11 @@
+{
+  "slug": "shatter-shooter",
+  "title": "Shatter Shooter",
+  "summary": "An action game set along the outside of a building as the player rappels down.",
+  "group": "games",
+  "category": "Mobile game",
+  "studio": "DIW Game Studio",
+  "platform": "Unity · C#",
+  "order": 200,
+  "featured": false
+}

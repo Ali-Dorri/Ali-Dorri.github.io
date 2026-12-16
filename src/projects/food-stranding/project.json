@@ -1,0 +1,11 @@
+{
+  "slug": "food-stranding",
+  "title": "Food Stranding",
+  "summary": "An arcade delivery game about riding through traffic to deliver pizza.",
+  "group": "games",
+  "category": "Mobile game",
+  "studio": "DIW Game Studio",
+  "platform": "Unity · C#",
+  "order": 170,
+  "featured": false
+}

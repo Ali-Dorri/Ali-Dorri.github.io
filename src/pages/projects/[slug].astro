@@ -1,7 +1,7 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import PipelineDiagram from '../../components/PipelineDiagram.astro';
-import { groups, local, projects, type Project } from '../../portfolio';
+import { groups, local, projectMedia, projects, type Project } from '../../portfolio';
 
 export function getStaticPaths() {
   return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
@@ -10,8 +10,9 @@ export function getStaticPaths() {
 const { project } = Astro.props as { project: Project };
 const group = groups.find((item) => item.id === project.group);
 const hasDetails = project.overview || project.contributions?.length;
+const media = (file: string) => projectMedia(project.slug, file);
 ---
-<SiteLayout title={`${project.title} | Ali Dorri`} description={project.summary}>
+<SiteLayout title={`${project.title} | Ali Dorri`} description={project.summary} projectStyle>
   <article class="shell project-page">
     <a class="back-link" href={local(`projects/#${project.group}`)}>{group?.title}</a>
     <header class="project-header">
@@ -28,15 +29,17 @@ const hasDetails = project.overview || project.contributions?.length;
 
     <dl class="project-facts">
       {project.role && <div><dt>Role</dt><dd>{project.role}</dd></div>}
+      {project.genre && <div><dt>Genre</dt><dd>{project.genre}</dd></div>}
       <div><dt>Context</dt><dd>{project.studio}</dd></div>
       {project.period && <div><dt>Timeline</dt><dd>{project.period}</dd></div>}
       {project.platform && <div><dt>Technology</dt><dd>{project.platform}</dd></div>}
     </dl>
 
     {project.cover && (
-      <div class:list={['project-cover', project.slug]}>
-        <img src={local(`media/${project.cover.image}`)} alt={project.cover.alt} fetchpriority="high" />
-      </div>
+      <figure class:list={['project-cover', project.slug]}>
+        <img src={media(project.cover.image)} alt={project.cover.alt} fetchpriority="high" />
+        {project.cover.caption && <figcaption class="media-caption">{project.cover.caption}</figcaption>}
+      </figure>
     )}
     {project.slug === 'unity-asset-pipeline' && <PipelineDiagram />}
 
@@ -55,10 +58,10 @@ const hasDetails = project.overview || project.contributions?.length;
         {project.videos.map((video) => (
           <figure class:list={['video-item', { 'video-portrait': 'file' in video && video.orientation === 'portrait' }]}>
             {'file' in video ? (
-              <video controls playsinline preload="none" poster={video.poster && local(`media/${video.poster}`)} aria-label={video.title}>
-                <source src={local(`media/${video.file}`)} type="video/mp4" />
-                {video.captions && <track kind="captions" src={local(`media/${video.captions}`)} srclang="en" label="English" />}
-                <a href={local(`media/${video.file}`)}>Download {video.title}</a>
+              <video controls playsinline preload="none" poster={video.poster && media(video.poster)} aria-label={video.title}>
+                <source src={media(video.file)} type={video.file.toLowerCase().endsWith('.webm') ? 'video/webm' : 'video/mp4'} />
+                {video.captions && <track kind="captions" src={media(video.captions)} srclang="en" label="English" />}
+                <a href={media(video.file)}>Download {video.title}</a>
               </video>
             ) : <a class="button button-outline" href={video.url}>{video.title}</a>}
             {video.caption && <figcaption class="media-caption">{video.caption}</figcaption>}
@@ -73,7 +76,7 @@ const hasDetails = project.overview || project.contributions?.length;
         <div class="gallery-grid">
           {project.gallery.map((frame) => (
             <figure>
-              <a class="gallery-frame" href={local(`media/${frame.image}`)}><img src={local(`media/${frame.image}`)} alt={frame.alt} loading="lazy" /></a>
+              <a class="gallery-frame" href={media(frame.image)}><img src={media(frame.image)} alt={frame.alt} loading="lazy" /></a>
               {frame.caption && <figcaption>{frame.caption}</figcaption>}
             </figure>
           ))}

@@ -1,0 +1,17 @@
+{
+  "slug": "soccer-simple",
+  "title": "Soccer Simple",
+  "summary": "A two-dimensional soccer prototype with passing, shooting, and a simple AI opponent.",
+  "group": "personal",
+  "category": "Independent project",
+  "studio": "Personal work",
+  "platform": "Unity · C#",
+  "links": [
+    {
+      "label": "Source on GitHub",
+      "url": "https://github.com/Ali-Dorri/Soccer-Simple"
+    }
+  ],
+  "order": 300,
+  "featured": false
+}

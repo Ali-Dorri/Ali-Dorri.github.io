@@ -1,0 +1,25 @@
+{
+  "slug": "mr-bean-solitaire-adventure",
+  "title": "Mr. Bean Solitaire Adventure",
+  "summary": "A published mobile TriPeaks solitaire game.",
+  "group": "games",
+  "category": "Card gameplay and UI",
+  "studio": "DIW Game Studio",
+  "platform": "Unity · C#",
+  "role": "Gameplay and UI programming",
+  "cover": {
+    "image": "mr-bean-solitaire-adventure-capture-1.webp",
+    "alt": "Mr. Bean Solitaire card game artwork from DIW Game Studio"
+  },
+  "contributions": [
+    "Implemented card gameplay, UI, and animations."
+  ],
+  "links": [
+    {
+      "label": "DIW Game Studio project page",
+      "url": "https://diwgames.com/game/bean-solitaire/"
+    }
+  ],
+  "order": 70,
+  "featured": false
+}

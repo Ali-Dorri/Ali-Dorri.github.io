@@ -1,0 +1,28 @@
+{
+  "title": "Unity Asset Pipeline",
+  "slug": "unity-asset-pipeline",
+  "group": "tools",
+  "category": "Editor tooling",
+  "studio": "Production tooling",
+  "role": "Tool design and implementation",
+  "platform": "Unity Editor · C#",
+  "order": 30,
+  "summary": "An Editor pipeline that prepares imported models, textures, materials, and prefabs.",
+  "overview": "I built a pipeline that can run during import or from an Editor window. The same rules apply either way, so artists and developers can rerun it without losing intentional overrides.",
+  "contributions": [
+    "Defined configurable naming and matching rules to resolve texture maps and create materials with the project’s shaders.",
+    "Automated texture import settings, material assignment, and prefab setup.",
+    "Made reprocessing reuse generated assets and preserve intentional prefab and material overrides."
+  ],
+  "featured": true,
+  "cover": {
+    "image": "cover.png",
+    "alt": "Cover"
+  },
+  "videos": [
+    {
+      "title": "Asset pipeline demo on LinkedIn",
+      "url": "https://www.linkedin.com/posts/ali-dorri-721614255_unity-unity3d-gamedevelopment-activity-7512019991270043648-1azt"
+    }
+  ]
+}

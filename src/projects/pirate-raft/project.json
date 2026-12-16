@@ -1,0 +1,59 @@
+{
+  "title": "Pirate Raft",
+  "slug": "pirate-raft",
+  "group": "games",
+  "category": "Gameplay systems",
+  "studio": "DIW Game Studio",
+  "role": "Technical development and gameplay programming",
+  "platform": "Unity · C# · Android",
+  "period": "Oct 2021 – Sep 2022",
+  "order": 20,
+  "summary": "Scavenge for resources, rescue crew, and upgrade a ship as you explore new islands.",
+  "contributions": [
+    "Led technical development and contributed to the Unity project architecture.",
+    "Built resource collection, ship progression, and upgrades.",
+    "Implemented crew management and island expansion using modular gameplay components."
+  ],
+  "featured": false,
+  "cover": {
+    "image": "pirate-raft-feature.webp",
+    "alt": "Pirate Raft title art with a stylized pirate holding a cutlass"
+  },
+  "gallery": [
+    {
+      "image": "pirate-raft-gallery-1.webp",
+      "alt": "Pirate Raft gameplay aboard a small ship"
+    },
+    {
+      "image": "pirate-raft-gallery-2.webp",
+      "alt": "An upgraded ship and crew in Pirate Raft"
+    },
+    {
+      "image": "pirate-raft-gallery-3.webp",
+      "alt": "A battle against another ship"
+    },
+    {
+      "image": "pirate-raft-gallery-4.webp",
+      "alt": "An island with buildings and crew"
+    }
+  ],
+  "videos": [
+    {
+      "title": "Pirate Raft gameplay",
+      "file": "pirate-raft-gameplay.mp4",
+      "poster": "pirate-raft-video-poster.webp",
+      "orientation": "portrait",
+      "caption": "A silent excerpt from the original Android gameplay capture."
+    }
+  ],
+  "links": [
+    {
+      "label": "Archived app listing",
+      "url": "https://apprecs.com/android/com.unboundgamestudio.pirateraft/pirate-raft"
+    },
+    {
+      "label": "Studio project write-up",
+      "url": "https://unboundgamestudio.com/report/unbound-game-studio-2022-report/"
+    }
+  ]
+}

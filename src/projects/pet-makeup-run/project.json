@@ -1,0 +1,11 @@
+{
+  "slug": "pet-makeup-run",
+  "title": "Pet Makeup Run",
+  "summary": "A runner where players customize a pet while navigating obstacles.",
+  "group": "games",
+  "category": "Mobile game",
+  "studio": "DIW Game Studio",
+  "platform": "Unity · C#",
+  "order": 130,
+  "featured": false
+}

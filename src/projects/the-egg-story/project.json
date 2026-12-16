@@ -1,0 +1,32 @@
+{
+  "slug": "the-egg-story",
+  "title": "The Egg Story",
+  "summary": "A 2D adventure following an egg searching for its mother.",
+  "group": "games",
+  "category": "Mobile game",
+  "studio": "DIW Game Studio",
+  "platform": "Unity · C#",
+  "role": "Gameplay development",
+  "period": "Jul 2019 – Jul 2020",
+  "cover": {
+    "image": "the-egg-story-capture-1.webp",
+    "alt": "The Egg Story Android store screenshot"
+  },
+  "gallery": [
+    {
+      "image": "the-egg-story-capture-2.webp",
+      "alt": "A second Android store screenshot from The Egg Story"
+    }
+  ],
+  "contributions": [
+    "Joined the project as an intern and continued contributing as a junior developer."
+  ],
+  "links": [
+    {
+      "label": "Archived app listing",
+      "url": "https://apprecs.com/android/com.unboundgamestudio.theeggstory/the-egg-story"
+    }
+  ],
+  "order": 240,
+  "featured": false
+}

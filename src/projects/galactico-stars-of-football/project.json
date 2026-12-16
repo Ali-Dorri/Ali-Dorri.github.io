@@ -1,0 +1,36 @@
+{
+  "title": "Galactico Stars of Football",
+  "slug": "galactico-stars-of-football",
+  "group": "games",
+  "category": "Multiplayer simulation",
+  "studio": "DIW Game Studio",
+  "role": "Match simulation lead",
+  "platform": "C# · Android · Server-side simulation",
+  "order": 15,
+  "summary": "A multiplayer Android football manager with server-side match simulation.",
+  "contributions": [
+    "Led development of the match simulation.",
+    "Implemented football player behavior and AI."
+  ],
+  "featured": true,
+  "cover": {
+    "image": "cover.png",
+    "alt": "Cover"
+  },
+  "gallery": [
+    {
+      "image": "galactico-screenshot-1.png",
+      "alt": "Galactico Stars of Football — Galactico-Screenshot-1"
+    },
+    {
+      "image": "galactico-screenshot-2.png",
+      "alt": "Galactico Stars of Football — Galactico-Screenshot-2"
+    }
+  ],
+  "videos": [
+    {
+      "file": "galactico-trailer.mp4",
+      "title": "Galactico Trailer"
+    }
+  ]
+}

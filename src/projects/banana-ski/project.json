@@ -1,0 +1,11 @@
+{
+  "slug": "banana-ski",
+  "title": "Banana Ski",
+  "summary": "An arcade race where players tow skiers by boat and dodge obstacles.",
+  "group": "games",
+  "category": "Mobile game",
+  "studio": "DIW Game Studio",
+  "platform": "Unity · C#",
+  "order": 110,
+  "featured": false
+}

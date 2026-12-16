@@ -1,0 +1,11 @@
+{
+  "slug": "shared-material-workflow",
+  "title": "Shared Material Workflow",
+  "group": "tools",
+  "category": "Rendering workflow",
+  "studio": "Production tooling",
+  "platform": "Unity",
+  "summary": "A material-sharing workflow I used in a Unity optimization pass.",
+  "order": 260,
+  "featured": false
+}

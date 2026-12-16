@@ -1,0 +1,11 @@
+{
+  "slug": "burger-gliding",
+  "title": "Burger Gliding",
+  "summary": "A mobile prototype themed around assembling burgers.",
+  "group": "games",
+  "category": "Mobile game",
+  "studio": "DIW Game Studio",
+  "platform": "Unity · C#",
+  "order": 160,
+  "featured": false
+}

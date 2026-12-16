@@ -1,6 +1,6 @@
 ---
 import PipelineDiagram from './PipelineDiagram.astro';
-import { local, type Project } from '../portfolio';
+import { projectMedia, type Project } from '../portfolio';
 
 interface Props {
   project: Project;
@@ -9,10 +9,10 @@ interface Props {
 const { project } = Astro.props;
 const { cover } = project;
 ---
-<div class="project-preview" aria-hidden="true">
+{(cover || project.slug === 'unity-asset-pipeline') && <div class="project-preview" aria-hidden="true">
   {cover ? (
-    <img src={local(`media/${cover.image}`)} alt="" loading="lazy" decoding="async" />
+    <img src={projectMedia(project.slug, cover.image)} alt="" loading="lazy" decoding="async" />
   ) : (
     <PipelineDiagram />
   )}
-</div>
+</div>}

@@ -1,0 +1,40 @@
+{
+  "slug": "pin-them-all",
+  "title": "Pin Them All",
+  "summary": "A mobile action game where players pin back waves of zombies with plungers.",
+  "group": "games",
+  "category": "Mobile game",
+  "studio": "DIW Game Studio",
+  "platform": "Unity · C#",
+  "period": "Sep 2021 – Jan 2022",
+  "cover": {
+    "image": "pin-them-all-capture-1.webp",
+    "alt": "Pin Them All Android store artwork"
+  },
+  "gallery": [
+    {
+      "image": "pin-them-all-capture-2.webp",
+      "alt": "A zombie approaching the player in a Pin Them All level"
+    },
+    {
+      "image": "pin-them-all-capture-3.webp",
+      "alt": "A Pin Them All encounter inside a furnished room"
+    },
+    {
+      "image": "pin-them-all-capture-4.webp",
+      "alt": "Pin Them All gameplay in a purple-lit level"
+    }
+  ],
+  "links": [
+    {
+      "label": "Google Play",
+      "url": "https://play.google.com/store/apps/details?id=com.unboundgamestudio.pinthemall"
+    },
+    {
+      "label": "Studio project write-up",
+      "url": "https://unboundgamestudio.com/report/unbound-game-studio-2022-report/"
+    }
+  ],
+  "order": 90,
+  "featured": false
+}

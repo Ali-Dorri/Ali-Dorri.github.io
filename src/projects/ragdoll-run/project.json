@@ -1,0 +1,11 @@
+{
+  "slug": "ragdoll-run",
+  "title": "Ragdoll Run",
+  "summary": "A ragdoll obstacle race with collapsing bridges.",
+  "group": "games",
+  "category": "Mobile game",
+  "studio": "DIW Game Studio",
+  "platform": "Unity · C#",
+  "order": 140,
+  "featured": false
+}

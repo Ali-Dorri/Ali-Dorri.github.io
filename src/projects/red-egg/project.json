@@ -1,0 +1,55 @@
+{
+  "slug": "red-egg",
+  "title": "Red Egg: The Rolling Ball Story",
+  "summary": "A 2D platformer that grew out of The Egg Story, following a young dinosaur egg on a journey.",
+  "group": "games",
+  "category": "2D gameplay and progression",
+  "studio": "DIW Game Studio",
+  "platform": "Unity · C#",
+  "role": "Gameplay and systems development",
+  "period": "Aug 2020 – May 2022",
+  "cover": {
+    "image": "red-egg-capture-1.webp",
+    "alt": "Red Egg Android store artwork"
+  },
+  "overview": "The rolling-platformer sequel to The Egg Story features levels synchronized with its soundtrack, an arcade mode, and collectible character skins.",
+  "gallery": [
+    {
+      "image": "red-egg-capture-2.webp",
+      "alt": "Red Egg Android store screenshot"
+    },
+    {
+      "image": "red-egg-capture-3.webp",
+      "alt": "Before and after views of a room in Red Egg"
+    },
+    {
+      "image": "red-egg-capture-4.webp",
+      "alt": "Three collectible character skins in Red Egg"
+    },
+    {
+      "image": "red-egg-capture-5.webp",
+      "alt": "Red Egg rolling through a curved section of a level"
+    }
+  ],
+  "contributions": [
+    "Developed enemies, levels, progression, and game modes."
+  ],
+  "links": [
+    {
+      "label": "Google Play and trailer",
+      "url": "https://play.google.com/store/apps/details?id=com.unboundgamestudio.redballegg"
+    },
+    {
+      "label": "Studio project write-up",
+      "url": "https://unboundgamestudio.com/report/unbound-game-studio-2022-report/"
+    }
+  ],
+  "videos": [
+    {
+      "title": "Gameplay walkthrough by JonathanXDC",
+      "url": "https://www.youtube.com/watch?v=2I_FNG7qpnI"
+    }
+  ],
+  "order": 50,
+  "featured": false
+}

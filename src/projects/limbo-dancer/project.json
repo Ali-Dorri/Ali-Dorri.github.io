@@ -1,0 +1,11 @@
+{
+  "slug": "limbo-dancer",
+  "title": "Limbo Dancer",
+  "summary": "A runner where players bend or jump to clear obstacles.",
+  "group": "games",
+  "category": "Mobile game",
+  "studio": "DIW Game Studio",
+  "platform": "Unity · C#",
+  "order": 150,
+  "featured": false
+}

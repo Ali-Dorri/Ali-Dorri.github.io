@@ -1,0 +1,11 @@
+{
+  "slug": "squid-game-challenge",
+  "title": "Squid Game Challenge",
+  "summary": "A short mobile prototype built around challenge rounds.",
+  "group": "games",
+  "category": "Mobile game",
+  "studio": "DIW Game Studio",
+  "platform": "Unity · C#",
+  "order": 100,
+  "featured": false
+}

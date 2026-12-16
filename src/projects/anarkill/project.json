@@ -1,0 +1,29 @@
+{
+  "slug": "anarkill",
+  "title": "Anarkill",
+  "summary": "A one-on-one 2D fighting game with pixel art.",
+  "group": "games",
+  "category": "Mobile game",
+  "studio": "DIW Game Studio",
+  "platform": "Unity · C#",
+  "role": "Gameplay development",
+  "period": "Aug 2019 – May 2020",
+  "cover": {
+    "image": "anarkill-capture-1.webp",
+    "alt": "Anarkill Android store screenshot"
+  },
+  "gallery": [
+    {
+      "image": "anarkill-capture-2.webp",
+      "alt": "A second Android store screenshot from Anarkill"
+    }
+  ],
+  "links": [
+    {
+      "label": "Archived app listing",
+      "url": "https://apprecs.com/android/com.unboundgamestudio.anarkill/anarkill"
+    }
+  ],
+  "order": 250,
+  "featured": false
+}

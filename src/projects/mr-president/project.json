@@ -1,0 +1,11 @@
+{
+  "slug": "mr-president",
+  "title": "Mr. President",
+  "summary": "A decision-making game built around choices presented to a fictional president.",
+  "group": "games",
+  "category": "Mobile game",
+  "studio": "DIW Game Studio",
+  "platform": "Unity · C#",
+  "order": 220,
+  "featured": false
+}

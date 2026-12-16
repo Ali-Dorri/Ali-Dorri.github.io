@@ -1,0 +1,27 @@
+{
+  "slug": "chubby-stories-yoga",
+  "title": "Chubby Stories: Yoga",
+  "summary": "A lighthearted yoga simulator for mobile.",
+  "group": "games",
+  "category": "Mobile game",
+  "studio": "DIW Game Studio",
+  "platform": "Unity · C#",
+  "cover": {
+    "image": "chubby-stories-yoga-capture-1.webp",
+    "alt": "Chubby Stories Yoga mobile store screenshot"
+  },
+  "gallery": [
+    {
+      "image": "chubby-stories-yoga-capture-2.webp",
+      "alt": "A second screenshot from Chubby Stories Yoga"
+    }
+  ],
+  "links": [
+    {
+      "label": "Archived app listing",
+      "url": "https://apprecs.com/android/com.unboundgamestudio.chubbystoriesyoga/chubby-stories-yoga"
+    }
+  ],
+  "order": 190,
+  "featured": false
+}

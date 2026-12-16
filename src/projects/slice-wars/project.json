@@ -1,0 +1,11 @@
+{
+  "slug": "slice-wars",
+  "title": "Slice Wars",
+  "summary": "A mobile action prototype built around melee combat.",
+  "group": "games",
+  "category": "Mobile game",
+  "studio": "DIW Game Studio",
+  "platform": "Unity · C#",
+  "order": 120,
+  "featured": false
+}
