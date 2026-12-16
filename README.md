@@ -15,7 +15,7 @@ Open the local address Astro prints. To check a production build, run `npm run b
 
 Use Portfolio Builder beside this checkout to edit projects, attach media, and preview the project pages. Each project has a `project.json` and any associated `media` in `src/projects/<slug>/`. Astro reads these folders at build time. Project style overrides are in `public/project-style.css`.
 
-Experience and contact information are in `src/portfolio.ts`. The homepage introduction and reel are in `src/pages/index.astro`. Shared media is in `public/media`, and the downloadable CV is `public/Ali-Dorri-CV.pdf`.
+Experience and contact information are in `src/portfolio.ts`. The homepage introduction and reel are in `src/pages/index.astro`. Shared media is in `public/media`.
 
 ## Publish on GitHub Pages
 
