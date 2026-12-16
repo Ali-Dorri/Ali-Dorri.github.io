@@ -13,9 +13,9 @@ Open the local address Astro prints. To check a production build, run `npm run b
 
 ## Edit the content
 
-Use Portfolio Builder beside this checkout to edit projects, attach media, and preview the project pages. Each project has a `project.json` and any associated `media` in `src/projects/<slug>/`. Astro reads these folders at build time. Project style overrides are in `public/project-style.css`.
+Use Portfolio Builder beside this checkout to edit projects, attach media, and preview the project pages. Keep each manifest in `src/projects/<slug>/project.json` and its images, videos, and captions in `public/project-media/<slug>/`. Use filenames for media references in the manifest. Astro serves this public directory during development and copies it into `dist/project-media/` for production. Project style overrides are in `public/project-style.css`.
 
-Experience and contact information are in `src/portfolio.ts`. The homepage introduction and reel are in `src/pages/index.astro`. Shared media is in `public/media`.
+Experience and contact information are in `src/portfolio.ts`. The homepage introduction and reel are in `src/pages/index.astro`.
 
 ## Publish on GitHub Pages
 

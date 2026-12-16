@@ -1,9 +1,10 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import ProjectPreview from '../components/ProjectPreview.astro';
-import { experience, featured, local, projects } from '../portfolio';
+import { experience, featured, local, projectMedia, projects } from '../portfolio';
 
 const selected = projects.filter((project) => featured.includes(project.slug));
+const persepolisCover = projectMedia('persepolis', 'persepolis.webp');
 const persepolis = projects.find((project) => project.slug === 'persepolis');
 ---
 <SiteLayout
@@ -11,7 +12,7 @@ const persepolis = projects.find((project) => project.slug === 'persepolis');
   description="Portfolio of Ali Dorri, a Senior Unity Developer working in gameplay systems, Unity Editor tools, and immersive VR."
 >
   <section class="hero" aria-labelledby="hero-title">
-    <img class="hero-image" src={local('media/persepolis.webp')} alt="" fetchpriority="high" />
+    <img class="hero-image" src={persepolisCover} alt="" fetchpriority="high" />
     <div class="shell hero-inner">
       <div class="hero-copy">
         <p class="eyebrow">Senior Unity Developer</p>
@@ -37,8 +38,8 @@ const persepolis = projects.find((project) => project.slug === 'persepolis');
       <h2 id="reel-title">Persepolis VR</h2>
       <form method="dialog"><button class="button button-outline" autofocus>Close</button></form>
     </div>
-    <video controls playsinline preload="none" poster={local('media/persepolis.webp')} aria-label="Silent Persepolis VR gameplay preview">
-      <source src={local('media/persepolis-preview.mp4')} type="video/mp4" />
+    <video controls playsinline preload="none" poster={persepolisCover} aria-label="Silent Persepolis VR gameplay preview">
+      <source src={projectMedia('persepolis', 'persepolis-preview.mp4')} type="video/mp4" />
     </video>
     <a class="reel-case-study" href={local('projects/persepolis/')}>Read the case study</a>
   </dialog>

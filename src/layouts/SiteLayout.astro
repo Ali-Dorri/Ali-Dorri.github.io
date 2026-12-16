@@ -1,5 +1,5 @@
 ---
-import { contact, local } from '../portfolio';
+import { contact, local, projectMedia } from '../portfolio';
 import '@fontsource-variable/dm-sans';
 import '@fontsource-variable/space-grotesk';
 import '../styles/site.css';
@@ -19,7 +19,7 @@ const { title, description, projectStyle } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#101416" />
-    <link rel="icon" href={local('media/persepolis.webp')} />
+    <link rel="icon" href={projectMedia('persepolis', 'persepolis.webp')} />
     <title>{title}</title>
   </head>
   <body>
