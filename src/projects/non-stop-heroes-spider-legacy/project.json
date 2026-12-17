@@ -1,15 +1,20 @@
 {
-  "slug": "non-stop-heroes-spider-legacy",
   "title": "Non-Stop Heroes Spider Legacy",
-  "summary": "A hyper-casual action game built around automatic movement and combat.",
+  "slug": "non-stop-heroes-spider-legacy",
   "group": "games",
   "category": "Gameplay architecture",
   "studio": "DIW Game Studio",
-  "platform": "Unity · C#",
   "role": "Project architecture and gameplay programming",
+  "platform": "Unity · C#",
   "period": "Dec 2021 – Jan 2022",
+  "order": 60,
+  "summary": "A hyper-casual action game built around automatic movement and combat.",
+  "contributions": [
+    "Designed the project architecture and implemented automated movement, combat, and character progression."
+  ],
+  "featured": false,
   "cover": {
-    "image": "non-stop-heroes-cover.webp",
+    "image": "spider hero feature.png",
     "alt": "Non-Stop Heroes Spider Legacy character artwork"
   },
   "gallery": [
@@ -30,8 +35,11 @@
       "alt": "An attack effect during a fight"
     }
   ],
-  "contributions": [
-    "Designed the project architecture and implemented automated movement, combat, and character progression."
+  "videos": [
+    {
+      "title": "GamePlay",
+      "file": "gameplay.mp4"
+    }
   ],
   "links": [
     {
@@ -42,7 +50,5 @@
       "label": "Archived Android listing",
       "url": "https://nonstop-spider-hero.bd.aptoide.com/app"
     }
-  ],
-  "order": 60,
-  "featured": false
+  ]
 }
